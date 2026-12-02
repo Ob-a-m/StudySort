@@ -1,6 +1,6 @@
 from pathlib import Path
 import pymupdf
-
+#pdf tester
 file_path = input("Enter pdf file path: ")
 
 while not Path(file_path).is_file() or not file_path.lower().endswith(".pdf"):
