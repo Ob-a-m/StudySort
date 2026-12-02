@@ -7,21 +7,46 @@ directory = Path(input("Enter folder path: "))
 
 #file count varable
 file_count = 0
-
+#Dictionary
+suffixes = {"No extension" : 0}
 
 #if statement to check if user inputs a directory (not a file path)
 if directory.is_dir():
-    print("\nfiles found:")
+    print("\nfiles found:\n")
 
     #itterates over all files and folders in the given directory
     for p in directory.iterdir():
 
         #makes sure to count and print only file names in directory
         if p.is_file():
+
             file_count = file_count + 1
             print(p.name)
 
-    print("Total files: ", file_count)
+            extension = p.suffix.lstrip('.').upper()
+            
+            if p.suffix:
+
+                if extension in suffixes:
+                    suffixes[extension] += 1
+                            
+                else:
+                    suffixes[extension] = 1
+            else:
+                
+                suffixes["No extension"] += 1
+
+    print("\nTotal files: ", file_count)
+
+    print("\nFile type summary:\n")
+               
+    for key, value in suffixes.items():
+        if key != "No extension":
+            print(key + ":", value)
     
+    print("No Extensions:",suffixes["No extension"])
+                
+
+
 else:
     print("Invalid path!!")
