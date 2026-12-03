@@ -7,3 +7,5 @@
 ### **Technologies:** Python, pathlib
 
 ### **Project status:** In development.
+
+(note: This is a personal project not affiliated with any institution)
