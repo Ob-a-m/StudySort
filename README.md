@@ -2,7 +2,7 @@
 
 ### **Discription:** Just a academic file Organizer.
 
-### **Current features:** Directory scanning, Path validation. It also counts amount of files, each extension type and files with no extensions. 
+### **Current features:** Directory scanning, Path validation. It also counts amount of files, each extension type and files with no extensions. Can extract PDF and DOCX files efficiently but not completely accurate. 
 
 ### **Technologies:** Python, pathlib
 

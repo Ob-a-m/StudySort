@@ -1,5 +1,6 @@
 from pdf_extractor import pdf_extraction
 from pathlib import Path
+from docx_extractor import docx_extraction
 
 print("Welcome to StudySort!")
 
@@ -10,7 +11,8 @@ directory = Path(input("Enter folder path: "))
 file_count = 0
 #Dictionary
 suffixes = {"No extension" : 0}
-pdf_contents = {}
+file_contents = {}
+
 
 #if statement to check if user inputs a directory (not a file path)
 if directory.is_dir():
@@ -44,8 +46,17 @@ if directory.is_dir():
                 if extracted_pdf is None:
                     print ("PDF extraction: Failed\n")
                 else:
-                    pdf_contents[str(p)] = extracted_pdf
+                    file_contents[str(p)] = extracted_pdf
                     print("PDF extraction: Succesful\n")
+            elif extension == "DOCX":
+                extracted_doc = docx_extraction(str(p))
+                if extracted_doc is None:
+                    print ("DOCX extraction: Failed\n")
+                else:
+                    file_contents[str(p)] = extracted_doc
+                    print("DOCX extraction: Succesful\n")
+
+
 
     print("\nTotal files: ", file_count)
 
@@ -61,3 +72,4 @@ if directory.is_dir():
 
 else:
     print("Invalid path!!")
+
