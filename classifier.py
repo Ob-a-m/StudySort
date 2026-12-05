@@ -26,9 +26,27 @@ def keyword_matching(doc_text):
     return course_times
                 
             
-            
+
+
+def classify_document(doc_text):
+    score = keyword_matching(doc_text)
+
+    highest = max(score)
+
+    if not score or max(score.values()) == 0:
+        detected = "Nothing."
+
+    
+    elif score.count(highest) > 1: #wrong needs fixing
+        detected = "Ambigous"
+
+    else:
+        detected = max(score, key = score.get)
+    print("detected: ", detected)
+    return detected
+
 
 sentence = "The kernel manages virtual memory through paging." \
 " A semaphore is used to syncronization processes."
 
-keyword_matching(sentence)
+classify_document(sentence)
