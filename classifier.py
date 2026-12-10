@@ -9,7 +9,7 @@ def keyword_matching(doc_text):
 
     for key, value in course.items():
         match = False
-        print("\n",key+":")
+        print("\n",key +":")
         for word in value:
             if word.lower() in doc_text:
                 print("matched:", word)
@@ -30,23 +30,26 @@ def keyword_matching(doc_text):
 
 def classify_document(doc_text):
     score = keyword_matching(doc_text)
-
-    highest = max(score)
-
-    if not score or max(score.values()) == 0:
-        detected = "Nothing."
+    score_values = list(score.values())
 
     
-    elif score.count(highest) > 1: #wrong needs fixing
+
+    if not score or max(score_values) == 0:
+        detected = "Nothing."
+    
+    
+    elif score_values.count(max(score_values)) > 1: 
         detected = "Ambigous"
 
     else:
         detected = max(score, key = score.get)
+
     print("detected: ", detected)
+    
     return detected
 
 
 sentence = "The kernel manages virtual memory through paging." \
-" A semaphore is used to syncronization processes."
+" A semaphore is used to syncronization processes. TCP, UDP, Router, Subnet, Packet,Ip address, DHCP "
 
 classify_document(sentence)
