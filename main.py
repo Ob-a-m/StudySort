@@ -1,10 +1,11 @@
 from pdf_extractor import pdf_extraction
 from pathlib import Path
 from docx_extractor import docx_extraction
+from classifier import classify_document
 
 print("Welcome to StudySort!")
 
-#The user inputs direcotory, and assining is to variable directory.
+#The user inputs direcotory, and assining it to variable directory.
 directory = Path(input("Enter folder path: "))
 
 #file count varable
@@ -56,6 +57,10 @@ if directory.is_dir():
                     file_contents[str(p)] = extracted_doc
                     print("DOCX extraction: Succesful\n")
 
+           # classify_document(file_contents.items())
+    
+            
+
 
 
     print("\nTotal files: ", file_count)
@@ -67,9 +72,14 @@ if directory.is_dir():
             print(key + ":", value)
     
     print("No Extensions:",suffixes["No extension"])
-                
 
+    classified_docs = {}
+    for key, value in file_contents.items():
+       detector = classify_document(value)
+       classified_docs[key] = detector
 
+    print("\nClassification summary:")
+    for key, value in classified_docs.items():
+        print(Path(key).name + " is :", value)
 else:
     print("Invalid path!!")
-

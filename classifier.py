@@ -9,20 +9,18 @@ def keyword_matching(doc_text):
 
     for key, value in course.items():
         match = False
-        print("\n",key +":")
         for word in value:
             if word.lower() in doc_text:
-                print("matched:", word)
                 match = True
                 course_times[key] = course_times.get(key,0) + 1
         
         if match == False:
             course_times[key] = course_times.get(key,0) * 0
-            print("No matches")
+            
 
-        print("Score:",course_times.get(key,0))
+        
 
-    print(course_times)
+    
     return course_times
                 
             
@@ -44,12 +42,5 @@ def classify_document(doc_text):
     else:
         detected = max(score, key = score.get)
 
-    print("detected: ", detected)
     
     return detected
-
-
-sentence = "The kernel manages virtual memory through paging." \
-" A semaphore is used to syncronization processes. TCP, UDP, Router, Subnet, Packet,Ip address, DHCP "
-
-classify_document(sentence)
