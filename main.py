@@ -81,5 +81,6 @@ if directory.is_dir():
     print("\nClassification summary:")
     for key, value in classified_docs.items():
         print(Path(key).name + " is :", value)
+        
 else:
     print("Invalid path!!")

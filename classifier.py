@@ -17,10 +17,6 @@ def keyword_matching(doc_text):
         if match == False:
             course_times[key] = course_times.get(key,0) * 0
             
-
-        
-
-    
     return course_times
                 
             
