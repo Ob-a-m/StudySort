@@ -1,4 +1,5 @@
 from pathlib import Path
+import shutil
 
 def generate_paths(classified_docs):
 
@@ -42,6 +43,36 @@ def preview_changes(destination_paths):
 
     print("Total files:", len(destination_paths))
     print("No files have been moved!")
+
+def move_files(destination_paths):
+    pather = destination_paths.items()
+    success = 0
+    for key, value in pather:
+        if key.is_file():
+            if not value.exists():
+                shutil.move(key, value)
+                print(key.name, "moved.")
+                success += 1
+            else:
+                print("Destination already exsists!")
+                print(key.name, "not moved.")
+
+        else:
+            print("File path invalid!")
+            print(key.name, "not moved.")
+
+    print("Succesfully moved", success, "files.")
+    
+def resolve_duplicate(destination):
+    counter = 1
+    des = destination
+
+    while des.exists():
+        new_name = f"{destination.stem} ({counter}){destination.suffix}"
+        new_path = destination.parent / new_name
+        des = new_path
+        counter += 1
+    return des
         
 
 if __name__ == "__main__":
@@ -54,6 +85,10 @@ if __name__ == "__main__":
 
     fix = generate_paths(class_docs)
     preview_changes(fix)
-   
-    fold = create_folders(fix)
+    answer = input("Want to move files? ")
     
+    if answer == "y":
+        create_folders(fix)
+        move_files(fix)
+    else:
+        print("you got it")
